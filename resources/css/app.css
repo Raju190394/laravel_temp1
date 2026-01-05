@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --able-primary: #4680ff;
+    --able-secondary: #adb5bd;
+    --able-bg: #f8f9fa;
+    --able-card-bg: #ffffff;
+    --able-text: #212529;
+    --able-muted: #6c757d;
+    --able-border: #f1f1f1;
+}
+
+body {
+    font-family: 'Public Sans', sans-serif;
+    background-color: var(--able-bg);
+    color: var(--able-text);
+}
+
+@layer components {
+    .able-card {
+        @apply bg-white border border-gray-100 shadow-sm rounded-xl transition-all duration-300 hover:shadow-md overflow-hidden;
+    }
+
+    .able-btn-primary {
+        @apply bg-[#4680ff] text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-[#3d70e0] transition-all shadow-lg shadow-blue-100;
+    }
+
+    .able-sidebar {
+        @apply w-72 h-screen fixed left-0 top-0 bg-white border-r border-gray-100 z-50 transition-transform;
+    }
+
+    .able-nav-link {
+        @apply flex items-center gap-3 px-6 py-3.5 mx-3 rounded-lg text-gray-500 hover:bg-gray-50 hover:text-[#4680ff] transition-all font-medium;
+    }
+
+    .able-nav-link.active {
+        @apply bg-blue-50 text-[#4680ff] border-l-4 border-[#4680ff] rounded-l-none;
+    }
+
+    .able-header-banner {
+        @apply bg-gradient-to-r from-[#4680ff] to-[#80a8ff] rounded-2xl p-8 relative overflow-hidden text-white mb-8;
+    }
+
+    .able-stat-card {
+        @apply able-card p-6 flex flex-col gap-2 relative;
+    }
+
+    .able-input {
+        @apply w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 focus:border-[#4680ff] focus:ring-2 focus:ring-blue-50 outline-none transition-all;
+    }
+}
+
+/* DataTables Styling to match Able Pro */
+.dataTables_wrapper {
+    @apply mt-4;
+}
+
+table.dataTable {
+    @apply border-collapse !important;
+}
+
+table.dataTable thead th {
+    @apply bg-gray-50 text-gray-500 font-bold uppercase text-[11px] tracking-wider py-4 px-6 border-b border-gray-100 !important;
+}
+
+table.dataTable tbody td {
+    @apply py-4 px-6 border-b border-gray-50 text-sm !important;
+}
+
+.dataTables_paginate .paginate_button {
+    @apply rounded-lg px-3 py-1.5 text-xs font-bold border border-gray-100 mx-1 !important;
+}
+
+.dataTables_paginate .paginate_button.current {
+    @apply bg-[#4680ff] text-white border-[#4680ff] shadow-md !important;
+}
